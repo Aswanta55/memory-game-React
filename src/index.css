@@ -1,0 +1,109 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --accent: #ec4899; /* PINK */
+  --muted: #9ca3af;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(180deg, #1e1035 0%, #130720 100%); /* purple-pink vibe */
+  color: #e6eef8;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.controls > div {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: inherit;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border: none;
+  color: #111;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  perspective: 1000px;
+}
+
+.card .inner {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.card .front,
+.card .back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 2rem;
+  backface-visibility: hidden;
+}
+
+.card .back {
+  background: #111827;
+  color: var(--muted);
+}
+
+.card .front {
+  background: #fde68a;
+  transform: rotateY(180deg);
+}
+
+.card.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+/* Glow effect when matched */
+.card.matched .inner {
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4); /* pink glow */
+}
